@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Shade Shop – Window Tint · PPF · Vinyl Wraps</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:   #0a0a0a;
+      --dark:    #111111;
+      --mid:     #1a1a1a;
+      --card:    #202020;
+      --border:  #2e2e2e;
+      --gold:    #c9a227;
+      --gold-lt: #e4bc45;
+      --white:   #f5f5f5;
+      --muted:   #888888;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      line-height: 1.6;
+    }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 70px;
+      background: rgba(10,10,10,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+
+    .nav-logo-circle {
+      width: 44px; height: 44px;
+      background: var(--black);
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 0.85rem;
+      color: var(--gold);
+      letter-spacing: 0.03em;
+    }
+
+    .nav-logo-text {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--white);
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--black) !important;
+      padding: 0.5rem 1.25rem;
+      border-radius: 4px;
+      font-weight: 700 !important;
+      letter-spacing: 0.06em;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--gold-lt) !important; color: var(--black) !important; }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 1.5rem 80px;
+      background:
+        linear-gradient(to bottom, rgba(10,10,10,0.85) 0%, rgba(10,10,10,0.7) 50%, rgba(10,10,10,0.95) 100%),
+        url('https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.35rem 1rem;
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 span { color: var(--gold); }
+
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: #bbb;
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--black);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 1rem 2.5rem;
+      border-radius: 4px;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-lt);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.9rem 2.25rem;
+      border-radius: 4px;
+      margin-left: 1rem;
+      transition: background 0.2s, color 0.2s, transform 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--gold);
+      color: var(--black);
+      transform: translateY(-2px);
+    }
+
+    .hero-badges {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      margin-top: 4rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      text-align: center;
+    }
+
+    .badge-num {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 2rem;
+      color: var(--gold);
+    }
+
+    .badge-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ─── SECTION HELPERS ─── */
+    section { padding: 90px 1.5rem; }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      max-width: 520px;
+      font-size: 1rem;
+    }
+
+    .divider {
+      width: 48px;
+      height: 3px;
+      background: var(--gold);
+      margin: 1.25rem 0;
+      border-radius: 2px;
+    }
+
+    /* ─── SERVICES ─── */
+    #services { background: var(--dark); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .service-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2rem 1.75rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .service-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+
+    .service-icon {
+      font-size: 2.2rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .service-card h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.6rem;
+      color: var(--white);
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ─── HOW TO BOOK ─── */
+    #book { background: var(--black); }
+
+    .book-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+      margin-top: 3rem;
+    }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .step {
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 38px; height: 38px;
+      background: var(--gold);
+      color: var(--black);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 0.95rem;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .step-body h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.97rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .step-body p {
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+
+    .book-cta-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      position: sticky;
+      top: 90px;
+    }
+
+    .book-cta-box .price-tag {
+      display: inline-block;
+      background: rgba(201,162,39,0.15);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.9rem;
+      border-radius: 20px;
+      margin-bottom: 1.25rem;
+    }
+
+    .book-cta-box h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .book-cta-box p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+      line-height: 1.55;
+    }
+
+    .book-cta-box .btn-primary {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 1rem;
+    }
+
+    /* ─── HOURS ─── */
+    #hours { background: var(--mid); }
+
+    .hours-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+      margin-top: 3rem;
+    }
+
+    .hours-table { width: 100%; }
+
+    .hours-table tr { border-bottom: 1px solid var(--border); }
+
+    .hours-table td {
+      padding: 0.8rem 0;
+      font-size: 0.95rem;
+    }
+
+    .hours-table td:first-child { color: var(--muted); }
+    .hours-table td:last-child { text-align: right; font-weight: 600; }
+
+    .hours-table tr.today td { color: var(--gold) !important; font-weight: 700; }
+
+    .hours-table .closed { color: var(--muted) !important; }
+
+    .open-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(34,197,94,0.12);
+      border: 1px solid rgba(34,197,94,0.4);
+      color: #4ade80;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.85rem;
+      border-radius: 20px;
+      margin-bottom: 1.5rem;
+    }
+
+    .open-dot {
+      width: 7px; height: 7px;
+      background: #4ade80;
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.4; }
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .contact-icon {
+      font-size: 1.25rem;
+      flex-shrink: 0;
+      margin-top: 0.05rem;
+    }
+
+    .contact-row a { color: var(--gold); text-decoration: none; }
+    .contact-row a:hover { text-decoration: underline; }
+    .contact-row span { font-size: 0.93rem; color: #ccc; }
+
+    /* ─── REVIEWS ─── */
+    #reviews { background: var(--dark); }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .review-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.75rem;
+    }
+
+    .stars {
+      color: var(--gold);
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.75rem;
+    }
+
+    .review-text {
+      font-size: 0.92rem;
+      color: #ccc;
+      line-height: 1.65;
+      margin-bottom: 1.25rem;
+      font-style: italic;
+    }
+
+    .review-author {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--white);
+    }
+
+    .review-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .reviews-summary {
+      text-align: center;
+      margin-top: 2.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* ─── CTA BANNER ─── */
+    .cta-banner {
+      background: var(--gold);
+      padding: 70px 1.5rem;
+      text-align: center;
+    }
+
+    .cta-banner h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--black);
+      margin-bottom: 0.75rem;
+    }
+
+    .cta-banner p {
+      font-size: 1rem;
+      color: rgba(0,0,0,0.65);
+      margin-bottom: 2rem;
+    }
+
+    .btn-dark {
+      display: inline-block;
+      background: var(--black);
+      color: var(--gold);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 1rem 2.5rem;
+      border-radius: 4px;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-dark:hover {
+      background: #1a1a1a;
+      transform: translateY(-2px);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--black);
+      border-top: 1px solid var(--border);
+      padding: 3rem 1.5rem;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 1.3rem;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.04em;
+    }
+
+    .footer-tagline {
+      font-size: 0.8rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer-copy {
+      font-size: 0.78rem;
+      color: #444;
+    }
+
+    /* ─── MOBILE ─── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+
+      .hero-badges { gap: 1.5rem; }
+
+      .book-layout,
+      .hours-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .book-cta-box { position: static; }
+
+      .btn-secondary { margin-left: 0; margin-top: 0.75rem; }
+
+      .hero-btns { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+      .hero-btns .btn-secondary { margin: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAVBAR ─── -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-circle">TSS</div>
+    <span class="nav-logo-text">The Shade Shop</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#book">How to Book</a></li>
+    <li><a href="#hours">Hours</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="https://the-shade-shop-window-tint.square.site/" target="_blank" class="nav-cta">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- ─── HERO ─── -->
+<header class="hero">
+  <div class="container">
+    <div class="hero-tag">Walker, LA &nbsp;·&nbsp; Serving Livingston &amp; Ascension Parish</div>
+    <h1>Quality Tint.<br /><span>Zero Compromise.</span></h1>
+    <p>Professional window tint, paint protection film, vinyl wraps, and headlight tinting — done right the first time.</p>
+    <div class="hero-btns">
+      <a href="https://the-shade-shop-window-tint.square.site/" target="_blank" class="btn-primary">Book an Appointment</a>
+      <a href="#services" class="btn-secondary">Our Services</a>
+    </div>
+    <div class="hero-badges">
+      <div class="badge">
+        <div class="badge-num">100%</div>
+        <div class="badge-label">Recommended</div>
+      </div>
+      <div class="badge">
+        <div class="badge-num">21</div>
+        <div class="badge-label">5-Star Reviews</div>
+      </div>
+      <div class="badge">
+        <div class="badge-num">1.5K+</div>
+        <div class="badge-label">Followers</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ─── SERVICES ─── -->
+<section id="services">
+  <div class="container">
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">Our Services</h2>
+    <div class="divider"></div>
+    <p class="section-sub">We specialize in premium automotive protection and styling — from daily drivers to show cars.</p>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🪟</div>
+        <h3>Window Tint</h3>
+        <p>Ceramic and dyed film options available. Reduce heat, block UV rays, and give your vehicle a clean, sleek look.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🛡️</div>
+        <h3>Paint Protection Film</h3>
+        <p>Protect your paint from rock chips, road debris, and scratches with virtually invisible PPF coverage.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎨</div>
+        <h3>Vinyl Wraps</h3>
+        <p>Transform your vehicle's look with full or partial vinyl wraps in a wide range of colors and finishes.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💡</div>
+        <h3>Head / Taillight Tint</h3>
+        <p>Add a custom, aggressive look to your vehicle with precision-cut headlight and taillight tint film.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── HOW TO BOOK ─── -->
+<section id="book">
+  <div class="container">
+    <div class="section-label">Get Scheduled</div>
+    <h2 class="section-title">Booking Made Easy</h2>
+    <div class="divider"></div>
+    <p class="section-sub">Follow these simple steps to lock in your appointment — takes less than 5 minutes.</p>
+
+    <div class="book-layout">
+      <!-- Steps -->
+      <div class="steps-list">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Click the Booking Link</h4>
+            <p>Head to our online booking portal via the button on this page.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>Choose Your Film Type</h4>
+            <p>Select between <strong>Ceramic</strong> (superior heat rejection) or <strong>Dyed Film</strong> for your tint.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>Pick a Date &amp; Time</h4>
+            <p>Choose an available slot that works best for your schedule.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h4>Fill Out Your Info</h4>
+            <p>Provide your personal details so we can confirm your appointment.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <h4>Add Appointment Notes</h4>
+            <p>In the notes field, include your <strong>vehicle year, make/model</strong>, and the <strong>% of film</strong> to be applied.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">6</div>
+          <div class="step-body">
+            <h4>Pay the $40 Booking Fee</h4>
+            <p>A $40 deposit secures your spot — this amount is deducted from your total on the day of your appointment.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Box -->
+      <div class="book-cta-box">
+        <div class="price-tag">$40 Booking Fee · Applied to Total</div>
+        <h3>Ready to Book?</h3>
+        <p>Our online booking system makes scheduling fast and efficient. Appointments fill up quickly — grab your spot today.</p>
+        <a href="https://the-shade-shop-window-tint.square.site/" target="_blank" class="btn-primary">Book My Appointment</a>
+        <p class="note">Questions? Call us at <a href="tel:2253208032" style="color: var(--gold); text-decoration: none;">(225) 320-8032</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── HOURS ─── -->
+<section id="hours">
+  <div class="container">
+    <div class="section-label">Visit Us</div>
+    <h2 class="section-title">Hours &amp; Contact</h2>
+    <div class="divider"></div>
+
+    <div class="hours-grid">
+      <!-- Hours Table -->
+      <div>
+        <div class="open-badge">
+          <span class="open-dot"></span>
+          Open Now
+        </div>
+        <table class="hours-table">
+          <tbody>
+            <tr><td>Monday</td><td>9:00 AM – 6:00 PM</td></tr>
+            <tr class="today"><td>Tuesday</td><td>9:00 AM – 6:00 PM</td></tr>
+            <tr><td>Wednesday</td><td>9:00 AM – 6:00 PM</td></tr>
+            <tr><td>Thursday</td><td>9:00 AM – 6:00 PM</td></tr>
+            <tr><td>Friday</td><td>9:00 AM – 6:00 PM</td></tr>
+            <tr><td>Saturday</td><td>9:00 AM – 2:00 PM</td></tr>
+            <tr><td>Sunday</td><td class="closed">Closed</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Contact Info -->
+      <div>
+        <div class="contact-info">
+          <div class="contact-row">
+            <span class="contact-icon">📍</span>
+            <span>
+              <a href="https://maps.google.com/?q=30513+Walker+Rd+N,+Walker,+LA+70785" target="_blank">
+                30513 Walker Rd N<br />Walker, LA 70785
+              </a>
+            </span>
+          </div>
+          <div class="contact-row">
+            <span class="contact-icon">📞</span>
+            <span><a href="tel:2253208032">(225) 320-8032</a></span>
+          </div>
+          <div class="contact-row">
+            <span class="contact-icon">✉️</span>
+            <span><a href="mailto:theshadeshopllc@gmail.com">theshadeshopllc@gmail.com</a></span>
+          </div>
+          <div class="contact-row">
+            <span class="contact-icon">🌐</span>
+            <span><a href="https://the-shade-shop-window-tint.square.site/" target="_blank">Book Online →</a></span>
+          </div>
+          <div class="contact-row">
+            <span class="contact-icon">📍</span>
+            <span style="color: var(--muted); font-size: 0.88rem;">Serving Livingston Parish &amp; Ascension Parish, LA</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── REVIEWS ─── -->
+<section id="reviews">
+  <div class="container">
+    <div class="section-label">What Customers Say</div>
+    <h2 class="section-title">100% Recommended</h2>
+    <div class="divider"></div>
+
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"In and out like a fast food restaurant with top tier tint — these guys know what they are doing. If you want quality look no further."</p>
+        <div class="review-author">Jacob Allen</div>
+        <div class="review-meta">Facebook Review</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Wanna leave a shoutout to the shade shop crew. They recently did my truck and I couldn't be happier. Top-notch work and great customer service."</p>
+        <div class="review-author">Jonathan Strickland</div>
+        <div class="review-meta">Facebook Review</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Professional, fast, and the quality of the tint is incredible. Already recommended them to my whole family. Won't go anywhere else."</p>
+        <div class="review-author">Verified Customer</div>
+        <div class="review-meta">Facebook Review</div>
+      </div>
+    </div>
+    <div class="reviews-summary">21 reviews · 100% recommend on Facebook</div>
+  </div>
+</section>
+
+<!-- ─── CTA BANNER ─── -->
+<div class="cta-banner">
+  <div class="container">
+    <h2>Ready to Upgrade Your Ride?</h2>
+    <p>Book your appointment online in minutes. A $40 deposit holds your spot and applies toward your total.</p>
+    <a href="https://the-shade-shop-window-tint.square.site/" target="_blank" class="btn-dark">Book Now →</a>
+  </div>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-logo">THE SHADE SHOP</div>
+  <div class="footer-tagline">Window Tint · PPF · Vinyl Wraps · Head/Taillight Tint</div>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#book">How to Book</a>
+    <a href="#hours">Hours</a>
+    <a href="#reviews">Reviews</a>
+    <a href="tel:2253208032">(225) 320-8032</a>
+    <a href="mailto:theshadeshopllc@gmail.com">theshadeshopllc@gmail.com</a>
+  </div>
+  <div class="footer-copy">© 2024 The Shade Shop LLC · Walker, LA · All Rights Reserved</div>
+</footer>
+
+<script>
+  // Highlight today's row dynamically
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const today = days[new Date().getDay()];
+  document.querySelectorAll('.hours-table tr').forEach(row => {
+    if (row.cells[0] && row.cells[0].textContent.trim() === today) {
+      row.classList.add('today');
+    } else {
+      row.classList.remove('today');
+    }
+  });
+
+  // Smooth mobile nav - add hamburger if needed
+  // Navbar scroll shadow
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.boxShadow =
+      window.scrollY > 10 ? '0 2px 20px rgba(0,0,0,0.6)' : 'none';
+  });
+</script>
+
+</body>
+</html>
